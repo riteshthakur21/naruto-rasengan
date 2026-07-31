@@ -1,108 +1,195 @@
 <div align="center">
 
-# 🌀 naruto-rasengan
+# 🌀 Naruto Rasengan — Ultimate Jutsu & Production AI Emotion Engine
 
-**Summon a chakra orb with your open palm — straight from the browser.**
+**Experience interactive Anime Jutsu spells & real-time 12-class AI Facial Expression Recognition directly in your web browser.**
 
-[![MediaPipe](https://img.shields.io/badge/MediaPipe-0097A7?logo=google&logoColor=white)](https://google.github.io/mediapipe/solutions/hands.html)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](#-license)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-0097A7?style=for-the-badge&logo=google&logoColor=white)](https://google.github.io/mediapipe/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=000)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![WebGL](https://img.shields.io/badge/WebGL-990000?style=for-the-badge&logo=webgl&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API)
+[![Web Audio API](https://img.shields.io/badge/Web_Audio-000000?style=for-the-badge&logo=audio&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](#-license)
 
-[Features](#-features) · [How It Works](#-how-it-works) · [Built With](#%EF%B8%8F-built-with) · [Setup](#-setup) · [Customization](#%EF%B8%8F-customization) · [Credits](#-credits)
+<br/>
 
-<img src="assets/demo.gif" alt="naruto-rasengan demo" width="640"/>
+[Overview](#-overview) · [Features](#-features) · [Emotion Recognition Engine](#-production-facial-expression-recognition-pipeline) · [Jutsu System](#-hand-gesture--jutsu-system) · [Controls](#-controls) · [Setup](#-setup) · [Architecture](#-architecture--how-it-works) · [License](#-license)
 
 </div>
 
 ---
 
+## 📖 Overview
+
+**Naruto Rasengan — Ultimate** is a futuristic, browser-native web application powered by **Google MediaPipe** and **Canvas2D/WebGL**. It offers two interactive modes:
+
+1. ✋ **Hands Mode**: Track your hands in 3D space to summon elemental Chakra orbs, shoot energetic beams, charge power reserves, and trigger screen-shattering Barrage ultimate attacks.
+2. 😊 **Face Mode**: A production-grade **12-Class AI Facial Expression Recognition System** complete with geometric biometric feature extraction, head-pose compensation (Pitch, Roll, Yaw), temporal smoothing, zero-flicker hysteresis, and a glassmorphic AI telemetry HUD.
+
+---
+
 ## ✨ Features
 
-- 🖐️ **Open-palm gesture** spawns a rasengan above your hand
-- 👐 **Two hands, two rasengans** — fully independent state per hand
-- 🦴 **Glowing skeleton overlay** with different colors per hand (warm orange / cool cyan)
-- 🎞️ **No alpha video needed** — black backgrounds are dropped with `mix-blend-mode: screen`
-- ⚡ **Zero build** — one static HTML file, libraries loaded from CDN
-- 🔒 **Stays local** — no upload, no backend, the webcam never leaves your machine
+- 🎭 **Production-Level 12 Emotion Classes**: Real-time detection for Happy, Neutral, Sad, Angry, Fear, Surprise, Disgust, Contempt, Anxiety, Tired, Confused, and Confident (+ low-confidence fallback).
+- 📊 **Glassmorphic AI Dashboard**: Live HUD displaying primary emotion score (%), stability status, head pose telemetry, face quality indicators, and multi-emotion probability bars.
+- 📐 **Pose-Compensated Biometrics**: Unrotates landmarks across 3D Pitch/Roll/Yaw angles to compute invariant EAR, MAR, brow furrow, and lip curvature metrics.
+- 🌀 **4 Elemental Chakra Natures**: Switch between **Rasengan** (Wind), **Chidori** (Lightning), **Fireball** (Fire), and **Amaterasu** (Blaze).
+- 🔊 **Synthesized Web Audio Engine**: Custom real-time audio synthesizer emitting spatial pitch bends and sound cues for jutsu charges, impacts, beams, and emotion transitions.
+- 🔒 **100% On-Device & Private**: All computer vision runs locally via WebGL/WASM in your browser. No video streams or data ever leave your machine.
+- ⚡ **Zero Dependencies / Build Step**: Native ES6 single-page architecture loaded via CDN.
 
-## 🧠 How It Works
+---
+
+## 🎭 Production Facial Expression Recognition Pipeline
+
+The facial recognition system uses a 4-stage pipeline that computes normalized 3D facial geometry to classify 12 distinct emotions with high confidence and zero flickering.
 
 ```text
-webcam frame
+Input Frame
    │
    ▼
-MediaPipe Hands  ──▶  21 landmarks + Left/Right label per hand
+[Stage 1: MediaPipe Face Mesh] ──▶ 468/478 3D Landmarks & Iris Tracking
    │
    ▼
-onResults():
-   • draw bones + joints on canvas
-   • palm-open check (fingertips farther from wrist than knuckles?)
-   • integrate per-hand "charge" → orb opacity
-   • on closed→open edge, restart rasengan video
-   • place video above palm, scaled to hand size
+[Stage 2: Feature Extraction & Pose Compensation]
+   ├── Head Pose (Pitch, Roll, Yaw) Coordinate Unrotation
+   ├── Eye Aspect Ratio (EAR) & Blink Rate
+   ├── Mouth Aspect Ratio (MAR) & Jaw Openness
+   ├── Eyebrow Raise (Avg & Asymmetrical Slant)
+   ├── Brow Furrow Distance & Nose Wrinkle Index
+   └── Lip Corner Curvature (Smile/Frown) & Asymmetry
    │
    ▼
-composite layers: webcam → skeleton → vignette → rasengan(s)
+[Stage 3: Softmax Emotion Classifier] ──▶ Temperature Scaling (T = 0.65) over 12 Classes
+   │
+   ▼
+[Stage 4: Temporal Smoothing & Hysteresis Lock]
+   ├── 15-Frame Rolling Window & EMA Smoothing (α = 0.25)
+   ├── 4-Frame Hysteresis Lock (Prevents Flickering)
+   └── Confidence Filtering (< 45% → "Analyzing...")
+   │
+   ▼
+[Glassmorphic AI Telemetry Dashboard & Canvas Visual Synthesis]
 ```
 
-The palm-open test compares each fingertip's distance to the wrist against the corresponding PIP-knuckle's distance to the wrist. If three or more fingers extend past their knuckles, the palm is "open" for that frame.
+### 🏆 Supported Emotion Classes & Visual Effects
 
-## 🛠️ Built With
+| Emotion | Emoji | Color Theme | Visual & Particle Effects | Synthesized Audio |
+|---|:---:|---|---|---|
+| **Happy** | 😀 | Green (`#10B981`) | Golden sunburst rays + rising sparkles | Upward major arpeggio |
+| **Neutral** | 😐 | Slate (`#64748B`) | Calm floating ambient aura | Neutral hum |
+| **Sad** | 😢 | Blue (`#3B82F6`) | Vertical rain streaks & chin tear drips | Downward sine slide |
+| **Angry** | 😠 | Red (`#EF4444`) | Radiant flame crown + red screen pulse | Low sawtooth growl |
+| **Fear** | 😨 | Orange (`#F97316`) | Trembling shockwave rings & dark sparks | Tremor frequency sweep |
+| **Surprise** | 😮 | Purple (`#A855F7`) | Expanding shockwave rings & lightning rays | High square chirp |
+| **Disgust** | 🤢 | Dark Green (`#15803D`) | Toxic green haze mist cloud | Low triangle drop |
+| **Contempt** | 😒 | Lavender (`#C084FC`) | Smug horizontal laser glint | Two-note pitch bend |
+| **Anxiety** | 😰 | Cyan (`#06B6D4`) | High-speed electric cyan jitter | Rapid flutter sweep |
+| **Tired** | 😴 | Indigo (`#475569`) | Floating Zzz bubbles & misty vapor | Descending lowpass sweep |
+| **Confused** | 🤔 | Amber (`#F59E0B`) | Orbiting amber question query dots | Alternating query chime |
+| **Confident** | 😎 | Gold (`#EAB308`) | Radiating golden halo crown | Triumphant harmonic chord |
+| *Analyzing* | 🔎 | Gray (`#94A3B8`) | Low-confidence fallback state | Subtle pulse |
 
-- [**MediaPipe Hands**](https://google.github.io/mediapipe/solutions/hands.html) — on-device 21-landmark hand model
-- [**@mediapipe/camera_utils**](https://www.npmjs.com/package/@mediapipe/camera_utils) — wraps [`getUserMedia`](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) and pipes frames to the model
-- [**@mediapipe/drawing_utils**](https://www.npmjs.com/package/@mediapipe/drawing_utils) — `drawConnectors` + the `HAND_CONNECTIONS` topology
-- [**Canvas 2D API**](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) — skeleton rendering with [`shadowBlur`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowBlur) glow
-- [**jsDelivr**](https://www.jsdelivr.com/) — CDN for the three MediaPipe scripts, so there's no `npm install`
+---
+
+## ✋ Hand Gesture & Jutsu System
+
+In **Hands Mode**, MediaPipe tracks 21 hand landmarks per hand to identify gestures and trigger chakra spells.
+
+### 📜 Jutsu Gestures & Controls
+
+| Gesture | Hand Shape | In-Game Action | Visual Effect |
+|---|:---:|---|---|
+| ✋ **Open Palm** | All fingers extended | **Attack / Orb** | Spawns elemental orb above palm with particle vortex |
+| ✊ **Fist** | All fingers closed | **Charge Power** | Charges fist energy, builds global power meter |
+| ☝️ **Point** | Index extended | **Chakra Beam** | Fires continuous directional beam from fingertip |
+| ✌️ **Peace Sign** | Index + Middle extended | **Switch Nature** | Cycles through Rasengan 🌀, Chidori ⚡, Fireball 🔥, Amaterasu 🌑 |
+| 🤲 **Both Palms Open** | Dual open palms | **Barrage Ultimate** | Triggers screen shake, flash wave, and multi-particle barrage |
+
+---
+
+## 🎛️ Controls
+
+| Key / Action | Command / Function |
+|---|---|
+| `Tab` | Switch between **Hands Mode** ✋ and **Face Mode** 😊 |
+| `1` | Switch Nature to **Rasengan (Wind)** 🌀 |
+| `2` | Switch Nature to **Chidori (Lightning)** ⚡ |
+| `3` | Switch Nature to **Fireball (Fire)** 🔥 |
+| `4` | Switch Nature to **Amaterasu (Blaze)** 🌑 |
+| **Mouse Click** | Initialize Web Audio Context (on start screen) |
+
+---
 
 ## 🚀 Setup
 
-```bash
-git clone https://github.com/<you>/naruto-rasengan.git
-cd naruto-rasengan
-python3 -m http.server 8000
-```
+### Requirements
+- Any modern WebGL-compatible web browser (Chrome, Edge, Firefox, Safari, Brave).
+- A connected webcam.
 
-Open `http://localhost:8000` and grant camera permission. The page needs a real origin (`http://localhost` or `https://...`); `file://` will block `getUserMedia`.
+### Running Locally
 
-> **Note:** The `<video>` tags reference `assets/rasengan.mp4`. Either keep that filename in `assets/`, or update the `src` attributes in [`index.html`](index.html) to match whatever clip you ship.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/<your-username>/naruto-rasengan.git
+   cd naruto-rasengan
+   ```
 
-## 🎛️ Customization
+2. **Serve the project via a local HTTP server:**
+   ```bash
+   # Option A: Python 3
+   python -m http.server 8000
 
-Tunable constants in [`index.html`](index.html):
+   # Option B: Node.js / npx
+   npx serve .
+   ```
 
-| Setting | Location | Default | What it does |
-|---|---|---|---|
-| Hand palettes | `PALETTES` object | warm / cool | Bone, joint, and glow colors per hand |
-| Orb lift | `lift = handSize * 1.8` in `placeOrb` | `1.8` | Higher = orb floats farther above the palm |
-| Fade-in speed | `+0.06` in `onResults` | `0.06` | Larger = orb ramps up faster |
-| Fade-out speed | `-0.18` in `onResults` | `0.18` | Larger = orb decays faster |
-| Open-palm threshold | `extended >= 3` in `isPalmOpen` | `3` | Lower = easier to trigger |
-| Tracking sensitivity | `minDetectionConfidence` / `minTrackingConfidence` | `0.65` | Lower = easier detection, more false positives |
+3. **Open in browser:**
+   Navigate to `http://localhost:8000` and grant camera permissions when prompted.
+
+> **Note:** Browsers block webcam access (`getUserMedia`) on raw `file://` URLs. Always run via `http://localhost` or an HTTPS origin.
+
+---
 
 ## 📁 Project Structure
 
 ```
 naruto-rasengan/
 ├── assets/
-├── .gitignore
-├── README.md
-└── index.html
+│   └── rasengan.mp4      # Elemental orb video texture
+├── index.html            # Complete application (UI, CSS styles, AI pipeline, WebGL renderers)
+├── .gitignore            # Git exclusion rules
+└── README.md             # Project documentation
 ```
 
-- [`assets/`](assets/) — runtime media, including the rasengan video clip
-- [`index.html`](index.html) — the entire app: markup, styles, and the per-frame loop
+---
 
-## 🙌 Credits
+## ⚙️ Technical Customization & Tuning
 
-- Concept inspired by [gprem09/naruto](https://github.com/gprem09/naruto)
-- Hand tracking by [MediaPipe](https://google.github.io/mediapipe/) (Google)
-- Rasengan from *Naruto* by Masashi Kishimoto — clip used here is a third-party asset, swap it before redistributing if you don't have rights
+Key tunable parameters in [`index.html`](index.html):
+
+| Parameter | Location | Default | Description |
+|---|---|---|---|
+| Temperature Scaling | `T` in `classifyExpression` | `0.65` | Lower = sharper emotion probabilities; Higher = softer distribution |
+| EMA Alpha | `alpha` in `classifyExpression` | `0.25` | Temporal smoothing factor (0.01 - 1.0) |
+| Confidence Threshold | `maxProb < 0.45` | `0.45` | Minimum probability score required before fallback to "Analyzing..." |
+| Hysteresis Lock | `candidateFrames >= 4` | `4` | Consecutive frames required to switch emotion (prevents flickering) |
+| Hand Confidence | `minDetectionConfidence` | `0.65` | MediaPipe hands confidence threshold |
+| Face Confidence | `minDetectionConfidence` | `0.50` | MediaPipe face mesh confidence threshold |
+
+---
+
+## 🔒 Privacy & Performance
+
+- **Zero Cloud Latency**: 100% local client-side processing using WebAssembly and WebGL execution pipelines.
+- **Privacy First**: Video frames are processed strictly in GPU memory; no camera footage or facial biometric data is stored or transmitted.
+- **60 FPS Rendering**: Smooth 60 FPS animation powered by `requestAnimationFrame` and optimized offscreen canvas buffers.
+
+---
 
 ## 📄 License
 
-[MIT](LICENSE).
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
